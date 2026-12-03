@@ -1,8 +1,10 @@
+using G_ASP_NET_80_MVC.Middleware;
+
 namespace G_ASP_NET_80_MVC
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,21 @@ namespace G_ASP_NET_80_MVC
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
+
+
+
+
+            //app.Use(
+            //    async(context, next)=>{
+            //    Console.WriteLine("Request incoming");
+            //    await next.Invoke(context);
+            //    Console.WriteLine("Response outgoing");
+            //}
+            //    );
+
+            //app.UseMiddleware(typeof(RequestTimingMiddleware));
+            app.UseMiddleware<RequestTimingMiddleware>();
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -21,7 +38,7 @@ namespace G_ASP_NET_80_MVC
 
             app.UseHttpsRedirection();
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
