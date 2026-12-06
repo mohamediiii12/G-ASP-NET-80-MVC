@@ -1,4 +1,4 @@
-using G_ASP_NET_80_MVC.Middleware;
+
 
 namespace G_ASP_NET_80_MVC
 {
@@ -16,16 +16,8 @@ namespace G_ASP_NET_80_MVC
 
 
 
-            //app.Use(
-            //    async(context, next)=>{
-            //    Console.WriteLine("Request incoming");
-            //    await next.Invoke(context);
-            //    Console.WriteLine("Response outgoing");
-            //}
-            //    );
-
-            //app.UseMiddleware(typeof(RequestTimingMiddleware));
-            app.UseMiddleware<RequestTimingMiddleware>();
+            
+            
 
 
             // Configure the HTTP request pipeline.
@@ -45,12 +37,7 @@ namespace G_ASP_NET_80_MVC
 
 
 
-            //app.MapControllerRoute(
-            //    name: "default",
-            //    pattern: "shop/{id?}",
-            //    defaults: new { controller = "Product", action = "Index" }
-
-            //    );
+         
 
 
 
@@ -59,10 +46,7 @@ namespace G_ASP_NET_80_MVC
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
 
-            //app.MapControllerRoute(
-            //    name: "default",
-            //    pattern: "{controller=Home}/{action=Index}/test{id?}")
-            //    .WithStaticAssets();
+          
 
             app.Run();
         }
