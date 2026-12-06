@@ -42,10 +42,27 @@ namespace G_ASP_NET_80_MVC
             app.UseAuthorization();
 
             app.MapStaticAssets();
+
+
+
+            //app.MapControllerRoute(
+            //    name: "default",
+            //    pattern: "shop/{id?}",
+            //    defaults: new { controller = "Product", action = "Index" }
+
+            //    );
+
+
+
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
+
+            //app.MapControllerRoute(
+            //    name: "default",
+            //    pattern: "{controller=Home}/{action=Index}/test{id?}")
+            //    .WithStaticAssets();
 
             app.Run();
         }
