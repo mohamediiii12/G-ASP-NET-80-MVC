@@ -1,8 +1,10 @@
+
+
 namespace G_ASP_NET_80_MVC
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,13 @@ namespace G_ASP_NET_80_MVC
             builder.Services.AddControllersWithViews();
 
             var app = builder.Build();
+
+
+
+
+            
+            
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -21,14 +30,23 @@ namespace G_ASP_NET_80_MVC
 
             app.UseHttpsRedirection();
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();
+
+
+
+         
+
+
+
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
+
+          
 
             app.Run();
         }
