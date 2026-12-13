@@ -5,10 +5,13 @@ namespace G_ASP_NET_80_MVC.Contexts
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server=DESKTOP-V14FACA;Database=GymManagementDB;Trusted_Connection=True;TrustServerCertificate=True;");
         }
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer("Server=DESKTOP-V14FACA;Database=GymManagementDB;Trusted_Connection=True;TrustServerCertificate=True;");
+        //}
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

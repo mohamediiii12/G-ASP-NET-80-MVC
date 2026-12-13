@@ -1,5 +1,10 @@
 
 
+using G_ASP_NET_80_MVC.Contexts;
+using G_ASP_NET_80_MVC.IRepository;
+using G_ASP_NET_80_MVC.Repositories;
+using Microsoft.EntityFrameworkCore;
+
 namespace G_ASP_NET_80_MVC
 {
     public class Program
@@ -11,7 +16,18 @@ namespace G_ASP_NET_80_MVC
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
-            var app = builder.Build();
+            //builder.Services.AddScoped<IPlanRepository>(x=> new PlanRepository());
+            builder.Services.AddScoped<IPlanRepository,PlanRepository>();
+            //builder.Services.AddSingleton<IPlanRepository, PlanRepository>();
+            //builder.Services.AddTransient<IPlanRepository, PlanRepository>();
+
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            {
+                //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+
+            var app = builder.Build(); 
 
 
 
