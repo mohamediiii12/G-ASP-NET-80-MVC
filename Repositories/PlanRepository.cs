@@ -16,5 +16,23 @@ namespace G_ASP_NET_80_MVC.Repositories
         {
             return await _dbContext.Plans.AsNoTracking().ToListAsync(cancellationToken);
         }
+        
+        public async Task<Plan?> GetPlanByIdAsync(int id, CancellationToken cancellationToken = default)
+        {
+            return await _dbContext.Plans.FindAsync([id], cancellationToken);
+        }
+        public async Task<int> UpdateAsync(CancellationToken cancellationToken = default)
+        {
+            try
+            {
+               return await _dbContext.SaveChangesAsync(cancellationToken);
+                
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+        }
     }
 }

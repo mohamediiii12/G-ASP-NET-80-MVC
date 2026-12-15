@@ -18,6 +18,7 @@ namespace G_ASP_NET_80_MVC
 
             //builder.Services.AddScoped<IPlanRepository>(x=> new PlanRepository());
             builder.Services.AddScoped<IPlanRepository,PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             //builder.Services.AddSingleton<IPlanRepository, PlanRepository>();
             //builder.Services.AddTransient<IPlanRepository, PlanRepository>();
 
